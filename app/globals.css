@@ -1,0 +1,539 @@
+
+:root{
+  --bg:#0b0a09;
+  --bg-alt:#141210;
+  --fg:#e5e0d8;
+  --fg-dim:#8a847c;
+  --fg-faint:#4c4741;
+  --line:#242220;
+  --stroke:#6b655d;
+}
+html[data-theme="light"]{
+  --bg:#f1ece1;
+  --bg-alt:#e6ddca;
+  --fg:#242019;
+  --fg-dim:#5b5347;
+  --fg-faint:#8f8471;
+  --line:#cabfa6;
+  --stroke:#7d7360;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{
+  font-size:clamp(15px, 0.55vw + 13px, 18px);
+}
+html,body{ height:100%; }
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'JetBrains Mono', monospace;
+  font-weight:300;
+  font-size:1rem;
+  transition:background 0.6s ease, color 0.6s ease;
+  overflow-x:hidden;
+}
+::selection{ background:var(--fg); color:var(--bg); }
+a{ color:inherit; text-decoration:none; }
+
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:60;
+  opacity:0.045; mix-blend-mode:overlay;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 15%, transparent 0%, rgba(0,0,0,0.5) 100%);
+}
+html[data-theme="light"] body::before{
+  background:radial-gradient(ellipse at 50% 15%, transparent 0%, rgba(0,0,0,0.06) 100%);
+}
+
+/* dot navigation */
+.dot-nav{
+  position:fixed; left:clamp(20px,3vw,36px); top:50%; transform:translateY(-50%);
+  z-index:55; display:flex; flex-direction:column; gap:1.35rem; align-items:center;
+}
+.dot-nav a{
+  width:11px; height:11px; border-radius:50%;
+  background:var(--fg-faint);
+  position:relative;
+  transition:background 0.3s ease, transform 0.3s ease;
+}
+.dot-nav a:hover{ background:var(--fg-dim); transform:scale(1.25); }
+.dot-nav a.active{ background:var(--fg); }
+.dot-nav a.active::before{
+  content:""; position:absolute; inset:-7px; border:1px solid var(--fg-faint); border-radius:50%;
+}
+.dot-nav a .tip{
+  position:absolute; left:22px; top:50%; transform:translateY(-50%);
+  white-space:nowrap; font-size:0.75rem; letter-spacing:0.08em; color:var(--fg-dim);
+  opacity:0; transition:opacity 0.3s ease; pointer-events:none;
+}
+.dot-nav a:hover .tip{ opacity:1; }
+
+.page{
+  position:relative; z-index:2;
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  padding:clamp(24px,4vh,44px) clamp(28px,5vw,64px) clamp(80px,12vh,104px) clamp(56px,9vw,92px);
+}
+.content-inner{ max-width:none; width:100%; }
+
+.top{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  margin-bottom:clamp(34px,6vh,64px);
+  min-height:1.4rem;
+  max-width:68rem;
+}
+.top .mark{ font-size:1.15rem; color:var(--fg-dim); opacity:0; animation:fadeIn 1s ease forwards; }
+.top .meta{ font-size:0.78rem; letter-spacing:0.06em; color:var(--fg-faint); opacity:0; animation:fadeIn 1s ease forwards; white-space:nowrap; }
+
+.content{
+  flex:1;
+  display:flex; flex-direction:column;
+  opacity:0; animation:fadeUp 0.9s ease 0.1s forwards;
+}
+.content.center-v{ justify-content:center; }
+
+@keyframes fadeIn{ to{ opacity:1; } }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
+
+h1.title{ font-size:1.05rem; font-weight:400; letter-spacing:0.02em; color:var(--fg); }
+.title-row{ display:flex; align-items:center; gap:8px; margin-bottom:2.4rem; }
+
+.eyebrow{ font-size:0.9rem; letter-spacing:0.1em; color:var(--fg-faint); margin-bottom:1.2rem; display:block; }
+
+.hairline{ height:1px; background:var(--line); width:100%; margin:2.4rem 0; }
+.vline{ width:1px; background:var(--line); align-self:stretch; }
+
+footer{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+  padding:1rem clamp(20px,5vw,64px) 1rem clamp(52px,9vw,92px);
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:0.75rem; letter-spacing:0.05em; color:var(--fg-faint);
+  transition:background 0.6s ease;
+  gap:12px;
+}
+footer .center{ display:flex; align-items:center; gap:8px; color:var(--fg-faint); }
+footer .right{ display:flex; align-items:center; gap:1.1rem; }
+footer .arrows{ display:flex; align-items:center; gap:0.8rem; }
+footer .arrows a{ color:var(--fg-dim); transition:color 0.3s ease; padding:4px; font-size:1.1rem; }
+footer .arrows a:hover{ color:var(--fg); }
+.theme-btn{
+  cursor:pointer; color:var(--fg-faint); font-size:0.95rem; background:none; border:none;
+  font-family:inherit; padding:4px;
+}
+.theme-btn:hover{ color:var(--fg); }
+
+.list{ list-style:none; display:flex; flex-direction:column; gap:1rem; }
+.list li{ color:var(--fg-dim); font-size:1.22rem; line-height:1.5; display:flex; gap:0.8rem; align-items:baseline; }
+.list li .bullet{ color:var(--fg-faint); flex-shrink:0; }
+
+.frame{
+  position:relative; overflow:hidden;
+  background:var(--bg-alt);
+  border:1px solid var(--line);
+}
+.frame svg{ width:100%; height:100%; display:block; }
+.frame .cap{
+  position:absolute; left:0.8rem; bottom:0.7rem; z-index:2;
+  font-size:0.68rem; letter-spacing:0.04em; color:var(--fg-faint);
+}
+
+.link-arrow{ font-size:0.85rem; color:var(--fg-dim); display:inline-flex; align-items:center; gap:0.6rem; }
+.link-arrow:hover{ color:var(--fg); }
+
+/* disk / jewel case */
+.disk-case{ border:1px solid var(--line); background:var(--bg-alt); padding:clamp(18px,2.4vw,28px); }
+.disk-wrap{ position:relative; width:100%; aspect-ratio:1/1; max-width:24rem; margin:0 auto; }
+@keyframes spin-disk{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+.disk{
+  position:absolute; inset:0; border-radius:50%; overflow:hidden;
+  box-shadow:0 0 0 1px var(--line), 0 1.5rem 3rem rgba(0,0,0,0.5);
+  animation:spin-disk 9s linear infinite;
+}
+.disk.paused{ animation-play-state:paused; }
+.disk img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(0.85) brightness(0.9); }
+.disk-hole{
+  position:absolute; left:50%; top:50%; width:13%; height:13%; background:var(--bg-alt);
+  border:1px solid var(--line); border-radius:50%; transform:translate(-50%,-50%); z-index:2;
+}
+.disk-meta{ text-align:center; margin-top:1.2rem; }
+.disk-meta .dt{ font-size:1.05rem; color:var(--fg); }
+.disk-meta .da{ font-size:0.85rem; color:var(--fg-faint); margin-top:0.3rem; }
+.disk-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  border-top:1px solid var(--line); margin-top:1.2rem; padding-top:1rem;
+  font-size:0.8rem; color:var(--fg-faint);
+}
+.play-btn{
+  cursor:pointer; width:2.3rem; height:2.3rem; border-radius:50%; border:1px solid var(--fg-faint);
+  display:flex; align-items:center; justify-content:center; color:var(--fg-dim); font-size:0.85rem;
+  transition:color 0.2s ease, border-color 0.2s ease;
+}
+.play-btn:hover{ color:var(--fg); border-color:var(--fg-dim); }
+
+/* track list */
+.track-row{
+  display:flex; align-items:center; gap:1.1rem; padding:0.85rem 0;
+  border-bottom:1px solid var(--line); cursor:pointer; transition:opacity 0.2s ease;
+}
+.track-row:last-of-type{ border-bottom:none; }
+.track-row:hover{ opacity:0.75; }
+.track-row .tn{ width:1.4rem; font-size:0.85rem; color:var(--fg-faint); flex-shrink:0; }
+.track-row.active .tn{ color:var(--fg); font-weight:500; }
+.track-row .ti{ flex:1; min-width:0; }
+.track-row .tt{ font-size:1rem; color:var(--fg); }
+.track-row.active .tt{ font-weight:500; }
+.track-row .ta{ font-size:0.8rem; color:var(--fg-faint); margin-top:0.2rem; }
+.track-row .td{ font-size:0.8rem; color:var(--fg-faint); flex-shrink:0; }
+
+/* playlists / artists side rows */
+.side-row{ display:flex; align-items:center; gap:1rem; padding:0.7rem 0; }
+.pl-icon{
+  width:2.6rem; height:2.6rem; flex-shrink:0; border:1px solid var(--line); background:var(--bg);
+  display:flex; align-items:center; justify-content:center; color:var(--fg-faint); font-size:0.75rem;
+}
+.avatar{ width:2.4rem; height:2.4rem; border-radius:50%; overflow:hidden; flex-shrink:0; border:1px solid var(--line); background:var(--bg); }
+.avatar svg{ width:100%; height:100%; }
+.side-row .st{ font-size:0.95rem; color:var(--fg); }
+.side-row .ss{ font-size:0.78rem; color:var(--fg-faint); margin-top:0.15rem; }
+.side-row .sn{ font-size:0.78rem; color:var(--fg-faint); width:1.3rem; }
+
+.quote-box{ border:1px solid var(--line); padding:1.4rem 1.6rem; position:relative; margin-top:1.6rem; }
+.quote-box .qt{ font-size:0.95rem; line-height:1.7; color:var(--fg-dim); }
+.quote-box .qa{ font-size:0.85rem; color:var(--fg-faint); margin-top:0.9rem; }
+
+/* home dashboard */
+.prog-track{ position:relative; height:1px; background:var(--line); margin:0.9rem 0 0.5rem; }
+.prog-fill{ position:absolute; left:0; top:0; height:1px; background:var(--fg-dim); }
+.prog-handle{ position:absolute; top:50%; width:0.6rem; height:0.6rem; border-radius:50%; background:var(--fg); transform:translate(-50%,-50%); }
+.prog-times{ display:flex; justify-content:space-between; font-size:0.75rem; color:var(--fg-faint); }
+.thumb{ border:1px solid var(--line); overflow:hidden; flex-shrink:0; background:var(--bg-alt); }
+.thumb img{ width:100%; height:100%; object-fit:cover; display:block; filter:saturate(0.9) brightness(0.92); }
+.avatar-lg{ width:3rem; height:3rem; border-radius:50%; overflow:hidden; border:1px solid var(--line); background:var(--bg-alt); }
+.avatar-lg img{ width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(0.3) brightness(0.9); }
+.social-row{ display:flex; gap:1.4rem; flex-wrap:wrap; font-size:0.85rem; color:var(--fg-dim); }
+.social-row a:hover{ color:var(--fg); }
+
+/* home dashboard widgets */
+.thumb{ border:1px solid var(--line); overflow:hidden; background:var(--bg-alt); flex-shrink:0; }
+.thumb img, .thumb svg{ width:100%; height:100%; object-fit:cover; display:block; }
+.status-dot{ width:0.6rem; height:0.6rem; border-radius:50%; display:inline-block; margin-right:0.7rem; flex-shrink:0; position:relative; }
+.connect-row{ display:flex; gap:1.3rem; flex-wrap:nowrap; white-space:nowrap; font-size:0.8rem; color:var(--fg-dim); }
+.connect-row a:hover{ color:var(--fg); }
+.avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+.fav-artist{ display:flex; flex-direction:column; align-items:center; gap:0.45rem; flex:0 0 auto; }
+.fav-artist .avatar{ width:3.2rem; height:3.2rem; }
+.fav-artist span{ font-size:0.66rem; color:var(--fg-faint); text-align:center; letter-spacing:0.02em; white-space:nowrap; }
+
+/* two-panel rows (music/mood/now) */
+.row{ display:flex; gap:clamp(28px,5vw,52px); flex-wrap:wrap; align-items:center; flex:1; }
+.row > *{ min-width:0; }
+
+/* pager grids */
+.pager{ display:grid; gap:1.1rem; }
+.pager-controls{ display:flex; gap:1rem; margin-top:1.6rem; }
+.pager-controls span{
+  cursor:pointer; transition:opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  width:2.4rem; height:2.4rem; border-radius:50%; border:1px solid var(--fg-faint);
+  color:var(--fg-dim); display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+}
+.pager-controls span:hover{ color:var(--fg); border-color:var(--fg-dim); }
+
+/* timeline */
+.timeline{ position:relative; padding-left:1.7rem; max-width:34rem; }
+.timeline::before{
+  content:""; position:absolute; left:0.33rem; top:0.35rem; bottom:0.35rem; width:1px; background:var(--line);
+}
+.timeline-item{ position:relative; margin-bottom:2rem; }
+.timeline-item:last-child{ margin-bottom:0; }
+.timeline-item .dot{
+  position:absolute; left:-1.7rem; top:0.15rem; width:0.7rem; height:0.7rem; border-radius:50%;
+  border:1px solid var(--fg-dim); background:var(--bg); z-index:2;
+}
+.timeline-item .yr{ color:var(--fg-dim); font-size:0.85rem; letter-spacing:0.05em; margin-bottom:0.4rem; }
+.timeline-item .tx{ color:var(--fg); font-size:1.08rem; line-height:1.7; }
+
+/* book card */
+.book-card{
+  aspect-ratio:112/172; background:linear-gradient(160deg, var(--bg-alt), var(--bg));
+  border:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between;
+  padding:0.85rem 0.7rem; position:relative;
+}
+.book-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--line); }
+.book-card .bt{ font-size:0.78rem; line-height:1.35; color:var(--fg); margin-left:0.4rem; }
+.book-card .ba{ font-size:0.62rem; color:var(--fg-dim); letter-spacing:0.03em; margin-left:0.4rem; }
+
+@media (max-width:760px){
+  .page{ padding-left:52px; padding-right:22px; }
+  footer{ padding-left:52px; padding-right:22px; flex-wrap:wrap; row-gap:0.4rem; }
+  .dot-nav{ left:14px; gap:0.8rem; }
+  .row{ flex-direction:column; align-items:stretch; }
+  .vline{ display:none; }
+  .card-grid{ grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1rem; }
+}
+@media (max-width:480px){
+  .page{ padding-left:40px; padding-right:16px; }
+  footer{ padding-left:40px; padding-right:16px; }
+  .dot-nav{ left:10px; gap:0.6rem; }
+  .dot-nav a{ width:9px; height:9px; }
+  .card-grid{ grid-template-columns:1fr 1fr; gap:0.8rem; }
+}
+
+
+/* NOTE: pages are allowed to grow taller than the viewport and scroll — the
+   old rule here (`overflow:hidden` + fixed `height:100vh` on .page) clipped
+   any content past one screenful with no way to reach it except zooming out.
+   min-height still makes short pages fill the viewport (centerV etc. still work). */
+html, body{ height:100%; }
+body{ overflow-y:auto; overflow-x:hidden; }
+/* Scrollbar hidden, but scrolling (wheel/trackpad/keyboard/touch) is unaffected —
+   this only changes the scrollbar's visual rendering, not scroll behavior. */
+html{ scrollbar-width:none; -ms-overflow-style:none; }
+html::-webkit-scrollbar{ width:0; height:0; display:none; }
+body::-webkit-scrollbar{ width:0; height:0; display:none; }
+.page{ min-height:100vh; padding-top:clamp(18px,3.2vh,32px); padding-bottom:clamp(72px,10vh,96px); }
+.top{ margin-bottom:clamp(16px,3vh,32px); }
+footer{ padding-top:0.9rem; padding-bottom:0.9rem; }
+
+
+/* ============ added for the dynamic build ============ */
+.card-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.4rem; }
+.card{
+  background:var(--bg-alt); border:1px solid var(--line); border-radius:6px;
+  padding:1rem; display:flex; flex-direction:column; gap:0.6rem;
+}
+.card img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:4px; display:block; }
+.card h3{ font-weight:400; font-size:1rem; }
+.card p{ color:var(--fg-dim); font-size:0.85rem; line-height:1.5; }
+
+.section-title{ font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg-faint); margin-bottom:1rem; }
+
+.timeline-list{ display:flex; flex-direction:column; gap:0.9rem; }
+.timeline-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 1.2rem; border:1px solid var(--line); border-radius:6px; background:var(--bg-alt);
+  transition:border-color 0.2s ease;
+}
+.timeline-row:hover{ border-color:var(--stroke); }
+.timeline-row a{ font-size:1.05rem; }
+
+.entry{ border:1px solid var(--line); border-radius:6px; padding:1.1rem 1.3rem; background:var(--bg-alt); margin-bottom:1rem; }
+.entry .date{ font-size:0.75rem; color:var(--fg-faint); margin-bottom:0.4rem; }
+.entry h3{ font-weight:400; margin-bottom:0.4rem; }
+.entry p{ color:var(--fg-dim); font-size:0.9rem; line-height:1.6; white-space:pre-wrap; }
+
+.breadcrumb{ font-size:0.78rem; color:var(--fg-faint); margin-bottom:1.5rem; display:flex; gap:0.5rem; align-items:center; }
+.breadcrumb a:hover{ color:var(--fg); }
+
+/* forms (admin) */
+form.qi-form{ display:flex; flex-direction:column; gap:0.9rem; max-width:32rem; }
+form.qi-form label{ font-size:0.78rem; color:var(--fg-faint); letter-spacing:0.05em; margin-bottom:0.3rem; display:block; }
+form.qi-form input[type="text"],
+form.qi-form input[type="number"],
+form.qi-form input[type="date"],
+form.qi-form input[type="password"],
+form.qi-form textarea,
+form.qi-form select{
+  width:100%; background:var(--bg); border:1px solid var(--line); color:var(--fg);
+  font-family:inherit; font-size:0.9rem; padding:0.6rem 0.7rem; border-radius:4px;
+}
+form.qi-form textarea{ min-height:6rem; resize:vertical; }
+form.qi-form input:focus, form.qi-form textarea:focus, form.qi-form select:focus{ outline:none; border-color:var(--stroke); }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;
+  background:var(--fg); color:var(--bg); border:none; border-radius:4px;
+  font-family:inherit; font-size:0.85rem; padding:0.6rem 1.1rem; cursor:pointer;
+  width:fit-content; transition:opacity 0.2s ease;
+}
+.btn:hover{ opacity:0.85; }
+.btn.secondary{ background:transparent; color:var(--fg); border:1px solid var(--line); }
+.btn.danger{ background:#7a3a34; color:#eee; }
+
+.admin-nav{ display:flex; gap:1.2rem; margin-bottom:2rem; flex-wrap:wrap; font-size:0.85rem; }
+.admin-nav a{ color:var(--fg-dim); }
+.admin-nav a:hover{ color:var(--fg); }
+
+.admin-table{ width:100%; border-collapse:collapse; font-size:0.85rem; }
+.admin-table th{ text-align:left; color:var(--fg-faint); font-weight:400; padding:0.5rem; border-bottom:1px solid var(--line); }
+.admin-table td{ padding:0.6rem 0.5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+.admin-table tr:hover{ background:var(--bg-alt); }
+
+.pill{ font-size:0.7rem; padding:0.15rem 0.5rem; border-radius:99px; border:1px solid var(--line); color:var(--fg-dim); }
+
+/* Discord-style status indicators — colors and shapes match Discord's own:
+   idle is a solid dot with a "bite" cut out (crescent), dnd has a dash cut
+   out, both cut using the page background so they read correctly in either
+   theme. offline is solid gray, no cutout, matching current Discord. */
+.status-dot.online{ background:#23a55a; }
+.status-dot.idle{ background:#f0b232; }
+.status-dot.idle::after{
+  content:""; position:absolute; top:-18%; right:-18%; width:62%; height:62%;
+  border-radius:50%; background:var(--bg);
+}
+.status-dot.dnd{ background:#f23f43; }
+.status-dot.dnd::after{
+  content:""; position:absolute; left:22%; right:22%; top:40%; height:18%;
+  border-radius:2px; background:var(--bg);
+}
+.status-dot.offline{ background:#80848e; }
+
+/* ============ home page dashboard grid ============
+   Positions are assigned via nth-child instead of inline grid-column/row
+   so the mobile media query can collapse everything into a single
+   reading-order column without fighting inline styles. */
+.home-grid{
+  display:grid;
+  flex:2 1 30rem;
+  grid-template-columns:minmax(11rem,0.85fr) minmax(15rem,1.3fr);
+  grid-template-rows:auto auto auto auto;
+  column-gap:clamp(28px,4.5vw,58px);
+  row-gap:clamp(18px,2.6vh,30px);
+  align-self:stretch;
+}
+.home-grid > *:nth-child(1){ grid-column:1; grid-row:1; }
+.home-grid > *:nth-child(2){ grid-column:2; grid-row:1; }
+.home-grid > *:nth-child(3){ grid-column:1; grid-row:2; }
+.home-grid > *:nth-child(4){ grid-column:2; grid-row:2; }
+.home-grid > *:nth-child(5){ grid-column:1; grid-row:3; }
+.home-grid > *:nth-child(6){ grid-column:2; grid-row:3; }
+
+@media (max-width:640px){
+  .home-grid{ grid-template-columns:1fr; row-gap:1.6rem; }
+  .home-grid > *{ grid-column:1 !important; grid-row:auto !important; }
+}
+
+/* ============ admin table horizontal scroll ============
+   Wrap <table className="admin-table"> in <div className="table-scroll"> so
+   wide tables scroll horizontally on narrow screens instead of squeezing
+   columns unreadable or forcing the whole page to zoom out. */
+.table-scroll{ width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.table-scroll .admin-table{ min-width:32rem; }
+
+/* ============ admin list reordering ============ */
+.reorder-cell{ display:flex; flex-direction:row; align-items:center; gap:0.4rem; }
+.reorder-cell .grip{ color:var(--fg-faint); font-size:0.95rem; letter-spacing:-1px; user-select:none; cursor:grab; }
+.reorder-cell .arrows{ display:flex; flex-direction:column; gap:2px; }
+.reorder-btn{
+  cursor:pointer; background:none; border:1px solid var(--line); color:var(--fg-dim);
+  width:1.4rem; height:1.1rem; display:flex; align-items:center; justify-content:center;
+  font-size:0.65rem; border-radius:3px; line-height:1; font-family:inherit; padding:0;
+}
+.reorder-btn:hover:not(:disabled){ color:var(--fg); border-color:var(--stroke); }
+.reorder-btn:disabled{ opacity:0.25; cursor:default; }
+.card .reorder-cell{ justify-content:center; margin-top:-0.2rem; }
+
+/* ============ book cover art ============ */
+.book-card{ overflow:hidden; }
+.book-card.has-cover{ padding:0; justify-content:flex-end; }
+.book-card .cover-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+.book-card .cover-shade{
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 45%, transparent 75%);
+}
+.book-card.has-cover::before{ z-index:2; background:rgba(255,255,255,0.25); }
+.book-card.has-cover .bt,
+.book-card.has-cover .ba{ position:relative; z-index:2; margin-left:0.4rem; }
+.book-card.has-cover .bt{ color:#f2efe9; }
+.book-card.has-cover .ba{ color:rgba(242,239,233,0.7); }
+.book-card.has-cover{ padding:0.85rem 0.7rem; }
+
+/* ============ hero illustration, theme-adaptive ============
+   moon-mountain.png is drawn as light/cream lines on a transparent background,
+   which reads fine on the dark theme as-is. On the light theme those same light
+   lines would nearly vanish against a light page, so we recolor them dark with
+   a filter rather than shipping a second image — brightness(0) maps every
+   opaque pixel to black while leaving transparent pixels transparent, then a
+   touch of opacity softens it off pure black to match the site's ink weight. */
+.moon-img{ filter:none; transition:filter 0.4s ease; }
+html[data-theme="light"] .moon-img{ filter:brightness(0) opacity(0.8); }
+
+/* ============ subtle hover/clickable home sections ============
+   Used only on the reading / recent-sketch / latest-journal home cards, which
+   link out to their full pages. Padding + an equal negative margin keeps the
+   element's footprint identical to the unwrapped version (so the grid track
+   sizing is untouched) while still giving the hover border room to show
+   without overlapping neighboring cells. */
+.hover-card{
+  display:block; color:inherit; text-decoration:none;
+  border:1px solid transparent; border-radius:4px;
+  padding:0.6rem; margin:-0.6rem;
+  transition:border-color 0.35s ease, filter 0.35s ease;
+}
+.hover-card:hover{ border-color:var(--line); filter:brightness(1.1); }
+
+/* ============ locked page ============ */
+.locked-wrap{
+  min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:2rem;
+}
+.locked-wrap .mark{ font-size:1.4rem; color:var(--fg-dim); margin-bottom:1rem; }
+.locked-wrap p{ color:var(--fg-faint); font-size:0.9rem; max-width:22rem; line-height:1.7; margin-bottom:1.5rem; }
+
+/* ============ sketch frame + lightbox ============
+   Scoped to sketchbook specifically (rather than editing the shared .frame
+   class, which /mood also uses) so this only touches what was asked for.
+   Reuses .frame's existing border/background and layers a clearer border
+   color plus button-reset + lightbox trigger styling on top. */
+.sketch-frame{
+  border-color:var(--stroke);
+  cursor:pointer;
+  display:block; width:100%; height:100%; padding:0; margin:0;
+  background:var(--bg-alt);
+  font:inherit; color:inherit; text-align:left;
+  transition:border-color 0.2s ease;
+}
+.sketch-frame:hover{ border-color:var(--fg-dim); }
+
+.lightbox-backdrop{
+  position:fixed; inset:0; z-index:80;
+  background:rgba(0,0,0,0.86);
+  display:flex; align-items:center; justify-content:center;
+  padding:3rem 2rem;
+  animation:fadeIn 0.2s ease forwards;
+}
+.lightbox-img{
+  max-width:min(88vw, 58rem); max-height:80vh;
+  object-fit:contain; display:block;
+  border:1px solid var(--line);
+}
+.lightbox-cap{
+  position:absolute; left:0; right:0; bottom:1.5rem; text-align:center;
+  font-size:0.8rem; color:#c9c4ba; letter-spacing:0.02em;
+}
+.lightbox-close{
+  position:absolute; top:1.4rem; right:1.6rem;
+  cursor:pointer; background:none; border:1px solid var(--fg-faint); color:#c9c4ba;
+  width:2.2rem; height:2.2rem; border-radius:50%; font-family:inherit; font-size:1.1rem;
+  display:flex; align-items:center; justify-content:center; line-height:1;
+  transition:color 0.2s ease, border-color 0.2s ease;
+}
+.lightbox-close:hover{ color:#fff; border-color:#c9c4ba; }
+
+/* ============ info button + description reveal (sketches, books) ============
+   A small custom info-glyph badge (see components/InfoIcon.tsx) in the corner
+   of a sketch frame / book card. Click toggles an overlay covering that tile
+   with its description — kept as an overlay (not an expanding block) so it
+   never changes the grid's tile sizing. */
+.info-btn{
+  position:absolute; top:0.4rem; right:0.4rem; z-index:3;
+  width:1.3rem; height:1.3rem; border-radius:50%;
+  background:rgba(0,0,0,0.4); color:#f2efe9; border:1px solid rgba(255,255,255,0.3);
+  line-height:1; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-family:inherit; padding:0; transition:background 0.2s ease;
+}
+.info-btn:hover{ background:rgba(0,0,0,0.6); }
+.info-overlay{
+  position:absolute; inset:0; z-index:4; background:var(--bg-alt);
+  display:flex; flex-direction:column; justify-content:center; padding:1.1rem;
+  opacity:0; pointer-events:none; transition:opacity 0.25s ease; border-radius:inherit;
+}
+.info-overlay.open{ opacity:1; pointer-events:auto; }
+.info-overlay p{ color:var(--fg-dim); font-size:0.78rem; line-height:1.6; }
+.info-close{
+  position:absolute; top:0.5rem; right:0.6rem; background:none; border:none; color:var(--fg-faint);
+  font-size:1rem; cursor:pointer; font-family:inherit; padding:0.2rem; line-height:1;
+}
+.info-close:hover{ color:var(--fg); }

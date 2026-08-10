@@ -13,8 +13,8 @@ const FALLBACK_ARTISTS = [
   { name: "CAS", image_url: "https://i.scdn.co/image/ab6761610000e5eb2e08fd554de35c3ef1db7fd9" },
   { name: "The Marías", image_url: "https://i.scdn.co/image/ab6761610000e5ebaf586afa2b397f1288683a76" },
   { name: "Radiohead", image_url: "https://i.scdn.co/image/ab6761610000e5eb4104fbd80f1f795728abbd59" },
-  { name: "Beach House", image_url: "https://i.scdn.co/image/ab6761610000e5ebb3e38a46a56a423d8f741c09" },
-  { name: "Frank Ocean", image_url: "https://i.scdn.co/image/ab6761610000e5ebee3123e593174208f9754fab" }
+  { name: "Mohit Chauhan", image_url: "https://i.scdn.co/image/ab6761610000e5eb16691117e2ba803946b203ba" },
+  { name: "TV Girl", image_url: "https://i.scdn.co/image/ab6761610000e5ebd80695211689a9c8c3fee3b0" }
 ];
 
 const KIND_LABEL: Record<string, string> = {
